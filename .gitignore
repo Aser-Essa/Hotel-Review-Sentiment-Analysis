@@ -1,0 +1,29 @@
+# Datasets & HuggingFace dataset directories
+my_dataset/
+**/my_dataset/
+
+# Common dataset file formats
+*.csv
+*.tsv
+*.arrow
+*.parquet
+*.jsonl
+*.h5
+*.hdf5
+*.zip
+*.tar.gz
+*.gz
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

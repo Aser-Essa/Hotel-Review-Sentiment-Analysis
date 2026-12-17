@@ -1,0 +1,127 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795873350.403192   22288 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795873352.791240   22288 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Original Dataset Shape: (515738, 17)
+
+New Dataset Shape: (866608, 2)
+
+Label Distribution:
+label
+1    479609
+0    386999
+Name: count, dtype: int64
+
+Dataset Preview:
+                                                text  label
+0  Rooms are very small Beds are cramped between ...      0
+1  Room was very modern and was as was expected P...      1
+2                                            Nothing      0
+3  Rooms far exceeded our expectations The staff ...      1
+4                                           The view      1
+
+Tokenizer Loaded Successfully!
+I0000 00:00:1795873358.573314   22288 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+Model Loaded Successfully!
+Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ embedding (Embedding)                │ (None, 150, 128)            │       2,204,032 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ lstm (LSTM)                          │ (None, 64)                  │          49,408 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense (Dense)                        │ (None, 1)                   │              65 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 6,760,517 (25.79 MB)
+ Trainable params: 2,253,505 (8.60 MB)
+ Non-trainable params: 0 (0.00 B)
+ Optimizer params: 4,507,012 (17.19 MB)
+
+Applying Preprocessing...
+Preprocessing Completed!
+
+Input Shape: (866608, 150)
+Labels Shape: (866608,)
+
+Evaluating Model...
+E0000 00:00:1795874096.068820   22288 util.cc:131] oneDNN supports DT_BOOL only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+6771/6771 ━━━━━━━━━━━━━━━━━━━━ 317s 47ms/step - acc: 0.9277 - loss: 0.2064    
+
+Model Evaluation:
+acc: 0.9277
+loss: 0.2064
+6771/6771 ━━━━━━━━━━━━━━━━━━━━ 301s 44ms/step  
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative     0.9168    0.9217    0.9192    386999
+    Positive     0.9366    0.9325    0.9345    479609
+
+    accuracy                         0.9277    866608
+   macro avg     0.9267    0.9271    0.9269    866608
+weighted avg     0.9277    0.9277    0.9277    866608
+
+
+Individual Metrics:
+Accuracy  : 0.9277
+Precision : 0.9366
+Recall    : 0.9325
+F1 Score  : 0.9345
+ROC AUC: 0.9723
+Average Precision: 0.9786
+
+Actual Distribution:
+Actual
+1    479609
+0    386999
+Name: count, dtype: int64
+
+Predicted Distribution:
+Predicted
+1    477524
+0    389084
+Name: count, dtype: int64
+
+Sample Predictions:
+                                                                                                                                                                
+                                                                                                                              text  label  predicted_label  positive_probability predicted_sentiment
+the location be fantastic you be make very welcome it a lovely clean safe place to stay nothing be to much trouble they will help you with anything if you be look at this hotel book it you will not be sorry i have stay 4 time and wouldent stay anywere else lovely hotel lovely staff 10 10 x      1                1              0.993807            Positive
+                                                                                                                                                                
+                                                                        staff be fantastic and the whole hotel be spotlessly clean      1                1              0.995327            Positive
+                                                                                                                                                                
+                                                                                 staff efficient good location breakfast excellent      1                1              0.997377            Positive
+                                                                                                                                                                
+                                                                                                                staff very helpful      1                1              0.978127            Positive
+                                                                                                                                                                
+                   this hotel be really value for money with great facility gym bar lobby be really grand with very friendly staff      1                1              0.995742            Positive
+                                                                                                                                                                
+                                                                                         very poor unwelcoming attitude from staff      0                0              0.022962            Negative
+                                                                                                                                                               lovely welcome super room complimentary mini bar location perfect for tower bridge st catherine s dock area excellent helpful staff      1                1              0.997320            Positive
+                                                                                                                                                                
+         friendly and hospitable staff especially the reception staff they really care about the hotel s resident and their safety      1                1              0.988197            Positive
+                                                                                                                                                                
+                                                                                               the staff be great and very helpful      1                1              0.995751            Positive
+                                                                                                                                                                
+                                                                                                              very dusty and dirty      0                0              0.007396            Negative
+                                                                                                                                                                
+                                                                                                                   excellent staff      1                1              0.979658            Positive
+                                                                                                                                                                
+       room be a little small with just one way in and out of bed but that be fine for a solo traveller could be tricky a a couple      0                0              0.018515            Negative
+                                                                                                                                                                
+                                                                                    they should include coffee and tea in the room      0                0              0.013291            Negative
+                                                                                                                                                                
+                                                                                                                  room a bit small      0                0              0.014819            Negative
+                                                                                                                                                                
+                       breakfast be excellent hotel location excellent right in dam square and 10 minute walk from central station      1                1              0.995920            Positive
+
+Prediction Summary:
+Total Reviews: 866608
+Correct Predictions: 803937
+Incorrect Predictions: 62671
+Correct Percentage: 92.77 %
+Incorrect Percentage: 7.23 %
